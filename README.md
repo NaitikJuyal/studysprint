@@ -1,43 +1,48 @@
 # StudySprint
 
-An AI study planner and revision hub for college students: track assignment deadlines, plan study sessions, turn notes into flashcards and quizzes, and clear doubts with classmates.
+An AI study planner and revision hub that helps college students track deadlines, plan study time, revise with AI-made flashcards and quizzes, and clear doubts with classmates.
 
 Built for the TBI-GEU Winter Internship Program 2026, AI-Assisted Full Stack Web Development track.
 
 ## Features
 
-- **Accounts:** sign up and log in
-- **Assignment deadline tracker:** add assignments with due dates, mark them done, see what is due this week
-- **Study planner:** a weekly calendar of study sessions built around deadlines and exam dates
+- **Deadline tracker:** add assignments with due dates, mark them done, see what is due this week
+- **Study planner:** weekly study sessions planned around deadlines and exam dates
 - **Notes to revision:** paste notes, review flashcards and take quizzes with score history
-- **Doubt discussion forum:** post a question under a subject, reply, and accept an answer
-- **AI feature:** generate flashcards and quizzes from notes, and suggest a day-by-day study plan from upcoming deadlines
+- **Doubt forum:** post questions by subject, reply, and accept the best answer
+- **Accounts and roles:** students manage their own work; moderators (class representatives) run subjects and the forum
+- **AI feature:** the Google Gemini API generates flashcards and quizzes from notes and suggests a study plan from upcoming deadlines
 
 ## Tech stack
 
 | Layer | Tools |
 | --- | --- |
-| Frontend | Next.js, Tailwind CSS |
-| Backend | Express REST API |
-| Database | Supabase (PostgreSQL), Prisma |
-| Auth | JWT, bcrypt |
-| AI | Gemini or OpenAI API |
-| Hosting | Vercel (frontend), Render (backend) |
+| Frontend | Next.js (React) |
+| Styling | Tailwind CSS |
+| Backend | Express (Node.js) |
+| Database | PostgreSQL on Supabase, Prisma |
+| Auth | JWT, bcrypt, role-based access |
+| AI | Google Gemini API |
+| Deployment | Vercel (frontend), Render (backend) |
 
 ## Project structure
 
 ```
 studysprint/
-├── client/   Next.js frontend (from Week 2)
-├── server/   Express API (from Week 4)
-└── docs/     Project brief, wireframes, schema and reports
+├── frontend/   Next.js app (from Week 2)
+├── backend/    Express API (from Week 4)
+└── docs/       Project brief, wireframes, schema and reports
 ```
+
+## Setup
+
+Coming soon. Install and run steps are added once the frontend and backend exist.
 
 ## Roadmap
 
 | Week | Module | Status |
 | --- | --- | --- |
-| 1 | Orientation and project setup | In progress |
+| 1 | Orientation and project setup | Done |
 | 2 | Frontend foundations | Not started |
 | 3 | UI/UX and component design | Not started |
 | 4 | Backend and API development | Not started |
@@ -50,8 +55,8 @@ studysprint/
 
 ## Links
 
-- Live app: _coming in Week 9_
-- Demo video: _coming in Week 10_
+- Live app: coming in Week 9
+- Demo video: coming in Week 10
 
 ## Project brief
 

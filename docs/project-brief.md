@@ -1,20 +1,20 @@
-# StudySprint: AI Study Planner and Revision Hub
+# Project Brief: StudySprint
 
-**Project area:** Education and learning tools
+**App Name:** StudySprint
 
-**Problem:** College students juggle assignments, exams and scattered notes across many apps. They miss deadlines, revise by passively rereading notes, and have nowhere quick to ask classmates for help.
+**Project Area:** Education and learning tools
 
-**Target user:** Undergraduate students managing coursework and exam preparation.
+**One-Line Pitch:** StudySprint helps college students track deadlines, plan study time, revise with AI-made flashcards and quizzes, and clear doubts with classmates.
 
-**Core features:**
-1. Sign up and log in.
-2. Assignment deadline tracker: add assignments with due dates, mark them done, and see what is due this week.
-3. Study planner: a weekly calendar of study sessions built around deadlines and exam dates.
-4. Notes to revision: paste notes, then review flashcards and take quizzes with score history.
-5. Doubt discussion forum: post a question under a subject, reply, and mark an answer as accepted.
+**Target User:** Undergraduate students aged 18 to 23 who juggle assignments, exams and notes scattered across many apps. They often miss deadlines, revise by rereading notes, and have no quick place to ask classmates for help.
 
-**AI feature:** An AI API (Gemini or OpenAI) generates flashcards and multiple-choice quizzes from a student's notes, and suggests a day-by-day study plan from their upcoming deadlines. Students edit both before saving.
+**Core Features:**
+- **Deadline tracker:** add assignments with due dates, mark them done, see what is due this week.
+- **Study planner:** weekly study sessions planned around deadlines and exam dates.
+- **Notes to revision:** paste notes, then review flashcards and take quizzes with score history.
+- **Doubt forum:** post questions by subject, reply, and accept the best answer.
+- **Accounts and roles:** students manage their own work; moderators (class representatives) run subjects and the forum.
 
-**Tech stack:** Next.js and Tailwind CSS, an Express REST API, Supabase (PostgreSQL) with Prisma, JWT authentication, deployed on Vercel and Render.
+**AI Feature:** Notes to revision uses the Google Gemini API to generate flashcards and multiple-choice quizzes from a student's notes. It also suggests a day-by-day study plan from upcoming deadlines. Students edit everything before saving. Gemini has a free tier and handles long notes well.
 
-**Expected outcome:** A live web app where students plan their week, revise from their own notes, and clear doubts in one place.
+**Tech Stack:** Frontend: Next.js (React). Styling: Tailwind CSS. Backend: Express (Node.js). Database: PostgreSQL on Supabase with Prisma. Auth: JWT with bcrypt-hashed passwords and role-based access. Deployment: Vercel (frontend) and Render (backend).
