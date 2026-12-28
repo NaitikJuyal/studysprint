@@ -1,6 +1,8 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { getNote, notes } from "@/lib/mock-data";
 import { FlashcardDeck } from "./FlashcardDeck";
@@ -14,7 +16,16 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = { title: "Flashcards" };
 
-export default async function FlashcardsPage({ params }: Props) {
+// The URL param is read inside Suspense so navigation to this route stays instant.
+export default function FlashcardsPage({ params }: Props) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <FlashcardsContent params={params} />
+    </Suspense>
+  );
+}
+
+async function FlashcardsContent({ params }: Props) {
   const { id } = await params;
   const note = getNote(id);
   if (!note) notFound();

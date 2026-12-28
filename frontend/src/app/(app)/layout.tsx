@@ -28,7 +28,7 @@ export default function AppLayout({ children }: { children: ReactNode }) {
             <p className="hidden text-sm text-slate-500 md:block">Monday, 28 December 2026</p>
             <div className="flex items-center gap-3">
               <div className="text-right">
-                <p className="text-sm font-medium text-slate-900">{user.name}</p>
+                <p className="hidden text-sm font-medium text-slate-900 sm:block">{user.name}</p>
                 <Badge tone={user.role === "moderator" ? "indigo" : "gray"}>
                   {user.role === "moderator" ? "Moderator" : "Student"}
                 </Badge>

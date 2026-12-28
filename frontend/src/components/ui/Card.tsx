@@ -3,12 +3,14 @@ import type { ReactNode } from "react";
 export function Card({
   children,
   className = "",
+  flush = false,
 }: {
   children: ReactNode;
   className?: string;
+  flush?: boolean; // no inner padding, for lists that run edge to edge
 }) {
   return (
-    <div className={`rounded-xl border border-slate-200 bg-white p-5 shadow-sm ${className}`}>
+    <div className={`rounded-xl border border-slate-200 bg-white shadow-sm ${flush ? "" : "p-5"} ${className}`}>
       {children}
     </div>
   );

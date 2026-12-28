@@ -26,7 +26,7 @@ export default function ForumPage() {
         ))}
       </div>
 
-      <Card className="p-0">
+      <Card flush>
         <ul className="divide-y divide-slate-100">
           {threads.map((t) => {
             const solved = t.answers.some((a) => a.accepted);

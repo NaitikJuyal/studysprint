@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardTitle } from "@/components/ui/Card";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { formatDate, getNote, getSubject, notes } from "@/lib/mock-data";
 
@@ -19,7 +21,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: note?.title ?? "Note" };
 }
 
-export default async function NotePage({ params }: Props) {
+// The URL param is read inside Suspense so navigation to this route stays instant.
+export default function NotePage({ params }: Props) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <NoteContent params={params} />
+    </Suspense>
+  );
+}
+
+async function NoteContent({ params }: Props) {
   const { id } = await params;
   const note = getNote(id);
   if (!note) notFound();

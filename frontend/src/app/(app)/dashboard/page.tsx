@@ -80,7 +80,7 @@ export default function DashboardPage() {
           <ul className="space-y-3">
             {today.map((s) => (
               <li key={s.id} className="flex gap-4 rounded-lg bg-slate-50 p-3">
-                <p className="w-24 shrink-0 text-sm font-medium text-indigo-700">
+                <p className="w-28 shrink-0 whitespace-nowrap text-sm font-medium text-indigo-700">
                   {s.start} to {s.end}
                 </p>
                 <div>

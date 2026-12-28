@@ -33,7 +33,7 @@ export function DeadlineList({ initial }: { initial: Deadline[] }) {
   ];
 
   return (
-    <Card className="p-0">
+    <Card flush>
       <div className="flex gap-1 border-b border-slate-200 p-2" role="tablist">
         {tabs.map((t) => (
           <button
@@ -67,9 +67,14 @@ export function DeadlineList({ initial }: { initial: Deadline[] }) {
                   {d.title}
                 </p>
                 <p className="text-xs text-slate-500">{getSubject(d.subjectId).name}</p>
+                <p className="mt-1 sm:hidden">
+                  <Badge tone={priorityTone[d.priority]}>{d.priority} priority</Badge>
+                </p>
               </div>
-              <Badge tone={priorityTone[d.priority]}>{d.priority} priority</Badge>
-              <p className="w-28 text-right text-sm text-slate-600">
+              <span className="hidden sm:inline-flex">
+                <Badge tone={priorityTone[d.priority]}>{d.priority} priority</Badge>
+              </span>
+              <p className="w-20 shrink-0 text-right text-sm text-slate-600 sm:w-28">
                 {formatDate(d.dueDate)}
                 {!d.done && days <= 7 && <span className="block text-xs text-rose-600">{days === 1 ? "tomorrow" : `in ${days} days`}</span>}
               </p>

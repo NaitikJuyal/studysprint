@@ -1,9 +1,11 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card } from "@/components/ui/Card";
+import { PageSkeleton } from "@/components/ui/Skeleton";
 import { TextArea } from "@/components/ui/Field";
 import { formatDate, getSubject, getThread, threads } from "@/lib/mock-data";
 
@@ -19,7 +21,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return { title: thread?.title ?? "Question" };
 }
 
-export default async function ThreadPage({ params }: Props) {
+// The URL param is read inside Suspense so navigation to this route stays instant.
+export default function ThreadPage({ params }: Props) {
+  return (
+    <Suspense fallback={<PageSkeleton />}>
+      <ThreadContent params={params} />
+    </Suspense>
+  );
+}
+
+async function ThreadContent({ params }: Props) {
   const { id } = await params;
   const thread = getThread(id);
   if (!thread) notFound();
