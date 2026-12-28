@@ -42,6 +42,9 @@ export default function PlannerPage() {
         description={`${studySessions.length} sessions and ${hours} hours planned for 28 Dec to 3 Jan.`}
         actions={
           <>
+            <Button href="/deadlines" variant="secondary">
+              All deadlines
+            </Button>
             <Button variant="secondary" disabled title="Added in Week 4">
               Add session
             </Button>
