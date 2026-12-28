@@ -29,21 +29,36 @@ Built for the TBI-GEU Winter Internship Program 2026, AI-Assisted Full Stack Web
 
 ```
 studysprint/
-├── frontend/   Next.js app (from Week 2)
+├── frontend/   Next.js app (pages, layouts, components, mock data)
 ├── backend/    Express API (from Week 4)
 └── docs/       Project brief, wireframes, schema and reports
 ```
 
 ## Setup
 
-Coming soon. Install and run steps are added once the frontend and backend exist.
+You need Node.js 20 or later and npm.
+
+```bash
+git clone https://github.com/NaitikJuyal/studysprint.git
+cd studysprint/frontend
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. The frontend runs on mock data for now; the backend setup is added in Week 4.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the dev server on port 3000 |
+| `npm run build` | Builds the app for production |
+| `npm run lint` | Runs ESLint |
 
 ## Roadmap
 
 | Week | Module | Status |
 | --- | --- | --- |
 | 1 | Orientation and project setup | Done |
-| 2 | Frontend foundations | Not started |
+| 2 | Frontend foundations | In progress |
 | 3 | UI/UX and component design | Not started |
 | 4 | Backend and API development | Not started |
 | 5 | Database design and management | Not started |
