@@ -2,10 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { getNote } from "@/lib/mock-data";
+import { getNote, notes } from "@/lib/mock-data";
 import { FlashcardDeck } from "./FlashcardDeck";
 
 type Props = { params: Promise<{ id: string }> };
+
+// Mock data is known at build time, so every page is prerendered.
+export function generateStaticParams() {
+  return notes.map((item) => ({ id: item.id }));
+}
 
 export const metadata: Metadata = { title: "Flashcards" };
 

@@ -5,9 +5,14 @@ import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Card, CardTitle } from "@/components/ui/Card";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { formatDate, getNote, getSubject } from "@/lib/mock-data";
+import { formatDate, getNote, getSubject, notes } from "@/lib/mock-data";
 
 type Props = { params: Promise<{ id: string }> };
+
+// Mock data is known at build time, so every page is prerendered.
+export function generateStaticParams() {
+  return notes.map((item) => ({ id: item.id }));
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const note = getNote((await params).id);
