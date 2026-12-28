@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/Panel";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { formatDate, getSubject, subjects, threads } from "@/lib/mock-data";
 
@@ -26,7 +26,7 @@ export default function ForumPage() {
         ))}
       </div>
 
-      <Card flush>
+      <Panel flush>
         <ul className="divide-y divide-slate-100">
           {threads.map((t) => {
             const solved = t.answers.some((a) => a.accepted);
@@ -53,7 +53,7 @@ export default function ForumPage() {
             );
           })}
         </ul>
-      </Card>
+      </Panel>
     </>
   );
 }

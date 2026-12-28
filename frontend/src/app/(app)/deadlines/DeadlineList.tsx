@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/Panel";
 import { daysUntil, formatDate, getSubject } from "@/lib/mock-data";
 import type { Deadline, Priority } from "@/lib/types";
 
@@ -33,7 +33,7 @@ export function DeadlineList({ initial }: { initial: Deadline[] }) {
   ];
 
   return (
-    <Card flush>
+    <Panel flush>
       <div className="flex gap-1 border-b border-slate-200 p-2" role="tablist">
         {tabs.map((t) => (
           <button
@@ -85,6 +85,6 @@ export function DeadlineList({ initial }: { initial: Deadline[] }) {
           <li className="px-5 py-10 text-center text-sm text-slate-500">Nothing here.</li>
         )}
       </ul>
-    </Card>
+    </Panel>
   );
 }

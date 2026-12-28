@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/Panel";
 import { PageSkeleton } from "@/components/ui/Skeleton";
 import { TextArea } from "@/components/ui/Field";
 import { formatDate, getSubject, getThread, threads } from "@/lib/mock-data";
@@ -44,7 +44,7 @@ async function ThreadContent({ params }: Props) {
         ← All questions
       </Link>
 
-      <Card className="mt-3">
+      <Panel className="mt-3">
         <div className="flex flex-wrap items-center gap-2">
           <Badge tone="indigo">{getSubject(thread.subjectId).name}</Badge>
           <span className="text-xs text-slate-500">
@@ -53,14 +53,14 @@ async function ThreadContent({ params }: Props) {
         </div>
         <h1 className="mt-3 text-xl font-semibold text-slate-900">{thread.title}</h1>
         <p className="mt-3 leading-7 text-slate-700">{thread.body}</p>
-      </Card>
+      </Panel>
 
       <h2 className="mb-3 mt-8 text-base font-semibold text-slate-900">
         {answers.length} {answers.length === 1 ? "answer" : "answers"}
       </h2>
       <div className="space-y-3">
         {answers.map((a) => (
-          <Card key={a.id} className={a.accepted ? "border-emerald-300 bg-emerald-50/40" : ""}>
+          <Panel key={a.id} className={a.accepted ? "border-emerald-300 bg-emerald-50/40" : ""}>
             {a.accepted && (
               <p className="mb-2">
                 <Badge tone="green">Accepted answer</Badge>
@@ -70,23 +70,23 @@ async function ThreadContent({ params }: Props) {
             <p className="mt-3 text-xs text-slate-500">
               {a.author} · {formatDate(a.createdAt)}
             </p>
-          </Card>
+          </Panel>
         ))}
         {answers.length === 0 && (
-          <Card>
+          <Panel>
             <p className="text-sm text-slate-500">No answers yet. Be the first to help.</p>
-          </Card>
+          </Panel>
         )}
       </div>
 
-      <Card className="mt-6">
+      <Panel className="mt-6">
         <TextArea label="Your answer" id="answer" rows={4} placeholder="Explain it the way you would to a classmate" />
         <div className="mt-3 flex justify-end">
           <Button disabled title="Posting answers comes with the API in Week 4">
             Post answer
           </Button>
         </div>
-      </Card>
+      </Panel>
     </div>
   );
 }

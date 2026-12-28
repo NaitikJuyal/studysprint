@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card, CardTitle } from "@/components/ui/Card";
+import { Panel, PanelTitle } from "@/components/ui/Panel";
 import { PageHeader } from "@/components/ui/PageHeader";
 import {
   TODAY,
@@ -48,18 +48,18 @@ export default function DashboardPage() {
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {stats.map((s) => (
-          <Card key={s.label}>
+          <Panel key={s.label}>
             <p className="text-sm text-slate-600">{s.label}</p>
             <p className="mt-2 text-3xl font-semibold text-slate-900">{s.value}</p>
-          </Card>
+          </Panel>
         ))}
       </div>
 
       <div className="mt-6 grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardTitle action={<Link href="/deadlines" className="text-sm font-medium text-indigo-600 hover:underline">View all</Link>}>
+        <Panel>
+          <PanelTitle action={<Link href="/deadlines" className="text-sm font-medium text-indigo-600 hover:underline">View all</Link>}>
             Due this week
-          </CardTitle>
+          </PanelTitle>
           <ul className="divide-y divide-slate-100">
             {dueThisWeek.map((d) => (
               <li key={d.id} className="flex items-center justify-between gap-3 py-3">
@@ -71,12 +71,12 @@ export default function DashboardPage() {
               </li>
             ))}
           </ul>
-        </Card>
+        </Panel>
 
-        <Card>
-          <CardTitle action={<Link href="/planner" className="text-sm font-medium text-indigo-600 hover:underline">Open planner</Link>}>
+        <Panel>
+          <PanelTitle action={<Link href="/planner" className="text-sm font-medium text-indigo-600 hover:underline">Open planner</Link>}>
             Today&apos;s study sessions
-          </CardTitle>
+          </PanelTitle>
           <ul className="space-y-3">
             {today.map((s) => (
               <li key={s.id} className="flex gap-4 rounded-lg bg-slate-50 p-3">
@@ -90,12 +90,12 @@ export default function DashboardPage() {
               </li>
             ))}
           </ul>
-        </Card>
+        </Panel>
 
-        <Card>
-          <CardTitle action={<Link href="/notes" className="text-sm font-medium text-indigo-600 hover:underline">All notes</Link>}>
+        <Panel>
+          <PanelTitle action={<Link href="/notes" className="text-sm font-medium text-indigo-600 hover:underline">All notes</Link>}>
             Revise next
-          </CardTitle>
+          </PanelTitle>
           <ul className="divide-y divide-slate-100">
             {notes.map((n) => (
               <li key={n.id} className="flex items-center justify-between gap-3 py-3">
@@ -106,12 +106,12 @@ export default function DashboardPage() {
               </li>
             ))}
           </ul>
-        </Card>
+        </Panel>
 
-        <Card>
-          <CardTitle action={<Link href="/forum" className="text-sm font-medium text-indigo-600 hover:underline">Go to forum</Link>}>
+        <Panel>
+          <PanelTitle action={<Link href="/forum" className="text-sm font-medium text-indigo-600 hover:underline">Go to forum</Link>}>
             Latest doubts
-          </CardTitle>
+          </PanelTitle>
           <ul className="divide-y divide-slate-100">
             {threads.map((t) => (
               <li key={t.id} className="py-3">
@@ -124,7 +124,7 @@ export default function DashboardPage() {
               </li>
             ))}
           </ul>
-        </Card>
+        </Panel>
       </div>
     </>
   );

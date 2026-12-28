@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/Panel";
 import type { QuizQuestion } from "@/lib/types";
 
 // Scores are only shown on screen for now. Score history is saved from Week 5.
@@ -16,16 +16,16 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
   return (
     <div className="mx-auto max-w-2xl space-y-4">
       {submitted && (
-        <Card className="border-indigo-200 bg-indigo-50">
+        <Panel className="border-indigo-200 bg-indigo-50">
           <p className="text-lg font-semibold text-indigo-900">
             You scored {score} out of {questions.length}
           </p>
           <p className="text-sm text-indigo-800">Correct answers are marked in green below.</p>
-        </Card>
+        </Panel>
       )}
 
       {questions.map((q, qi) => (
-        <Card key={q.id}>
+        <Panel key={q.id}>
           <p className="font-medium text-slate-900">
             {qi + 1}. {q.question}
           </p>
@@ -61,7 +61,7 @@ export function Quiz({ questions }: { questions: QuizQuestion[] }) {
               );
             })}
           </fieldset>
-        </Card>
+        </Panel>
       ))}
 
       <div className="flex justify-end gap-2">

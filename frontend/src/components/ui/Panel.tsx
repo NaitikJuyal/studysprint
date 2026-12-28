@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-export function Card({
+export function Panel({
   children,
   className = "",
   flush = false,
@@ -16,7 +16,7 @@ export function Card({
   );
 }
 
-export function CardTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
+export function PanelTitle({ children, action }: { children: ReactNode; action?: ReactNode }) {
   return (
     <div className="mb-4 flex items-center justify-between gap-3">
       <h2 className="text-base font-semibold text-slate-900">{children}</h2>

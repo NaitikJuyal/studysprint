@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card, CardTitle } from "@/components/ui/Card";
+import { Panel, PanelTitle } from "@/components/ui/Panel";
 import { PageSkeleton } from "@/components/ui/Skeleton";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { formatDate, getNote, getSubject, notes } from "@/lib/mock-data";
@@ -56,13 +56,13 @@ async function NoteContent({ params }: Props) {
       </div>
 
       <div className="grid gap-6 lg:grid-cols-3">
-        <Card className="lg:col-span-2">
-          <CardTitle>Your notes</CardTitle>
+        <Panel className="lg:col-span-2">
+          <PanelTitle>Your notes</PanelTitle>
           <p className="whitespace-pre-line leading-7 text-slate-700">{note.body}</p>
-        </Card>
+        </Panel>
 
-        <Card>
-          <CardTitle>Generate with AI</CardTitle>
+        <Panel>
+          <PanelTitle>Generate with AI</PanelTitle>
           <p className="text-sm text-slate-600">
             Gemini will turn these notes into flashcards and a multiple-choice quiz. You can edit
             everything before you save it.
@@ -76,7 +76,7 @@ async function NoteContent({ params }: Props) {
           <p className="mt-3">
             <Badge tone="amber">Coming in Week 7</Badge>
           </p>
-        </Card>
+        </Panel>
       </div>
     </>
   );

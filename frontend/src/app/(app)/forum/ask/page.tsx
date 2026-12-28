@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
-import { Card } from "@/components/ui/Card";
+import { Panel } from "@/components/ui/Panel";
 import { Field, Select, TextArea } from "@/components/ui/Field";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { subjects } from "@/lib/mock-data";
@@ -17,7 +17,7 @@ export default function AskPage() {
       <div className="mt-3">
         <PageHeader title="Ask a question" description="Be specific so classmates can help quickly." />
       </div>
-      <Card>
+      <Panel>
         <form className="space-y-4">
           <Field label="Title" id="title" placeholder="e.g. Why is BCNF stricter than 3NF?" />
           <Select
@@ -35,7 +35,7 @@ export default function AskPage() {
             </Button>
           </div>
         </form>
-      </Card>
+      </Panel>
     </div>
   );
 }

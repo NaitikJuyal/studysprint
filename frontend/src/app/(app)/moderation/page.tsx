@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
-import { Card, CardTitle } from "@/components/ui/Card";
+import { Panel, PanelTitle } from "@/components/ui/Panel";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { flaggedPosts, subjects, threads } from "@/lib/mock-data";
 
@@ -19,10 +19,10 @@ export default function ModerationPage() {
       />
 
       <div className="grid gap-6 lg:grid-cols-2">
-        <Card>
-          <CardTitle action={<Button size="sm" variant="secondary" disabled>Add subject</Button>}>
+        <Panel>
+          <PanelTitle action={<Button size="sm" variant="secondary" disabled>Add subject</Button>}>
             Subjects
-          </CardTitle>
+          </PanelTitle>
           <table className="w-full text-left text-sm">
             <thead className="text-xs uppercase text-slate-500">
               <tr>
@@ -43,10 +43,10 @@ export default function ModerationPage() {
               ))}
             </tbody>
           </table>
-        </Card>
+        </Panel>
 
-        <Card>
-          <CardTitle>Reported posts</CardTitle>
+        <Panel>
+          <PanelTitle>Reported posts</PanelTitle>
           <ul className="space-y-3">
             {flaggedPosts.map((p) => (
               <li key={p.id} className="rounded-lg border border-slate-200 p-3">
@@ -65,7 +65,7 @@ export default function ModerationPage() {
               </li>
             ))}
           </ul>
-        </Card>
+        </Panel>
       </div>
     </>
   );
