@@ -1,0 +1,67 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Card, CardTitle } from "@/components/ui/Card";
+import { PageHeader } from "@/components/ui/PageHeader";
+import { formatDate, getNote, getSubject } from "@/lib/mock-data";
+
+type Props = { params: Promise<{ id: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const note = getNote((await params).id);
+  return { title: note?.title ?? "Note" };
+}
+
+export default async function NotePage({ params }: Props) {
+  const { id } = await params;
+  const note = getNote(id);
+  if (!note) notFound();
+
+  return (
+    <>
+      <Link href="/notes" className="text-sm text-slate-500 hover:text-slate-900">
+        ← All notes
+      </Link>
+      <div className="mt-3">
+        <PageHeader
+          title={note.title}
+          description={`${getSubject(note.subjectId).name} · edited ${formatDate(note.updatedAt)}`}
+          actions={
+            <>
+              <Button href={`/notes/${note.id}/flashcards`} variant="secondary">
+                Flashcards ({note.flashcards.length})
+              </Button>
+              <Button href={`/notes/${note.id}/quiz`}>Take quiz ({note.quiz.length})</Button>
+            </>
+          }
+        />
+      </div>
+
+      <div className="grid gap-6 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
+          <CardTitle>Your notes</CardTitle>
+          <p className="whitespace-pre-line leading-7 text-slate-700">{note.body}</p>
+        </Card>
+
+        <Card>
+          <CardTitle>Generate with AI</CardTitle>
+          <p className="text-sm text-slate-600">
+            Gemini will turn these notes into flashcards and a multiple-choice quiz. You can edit
+            everything before you save it.
+          </p>
+          <div className="mt-4 flex flex-col gap-2">
+            <Button disabled>Generate flashcards</Button>
+            <Button variant="secondary" disabled>
+              Generate quiz
+            </Button>
+          </div>
+          <p className="mt-3">
+            <Badge tone="amber">Coming in Week 7</Badge>
+          </p>
+        </Card>
+      </div>
+    </>
+  );
+}
